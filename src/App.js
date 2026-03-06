@@ -7,6 +7,8 @@ import { useState, useEffect } from 'react';
 
 function App() {
   const [users, setUsers] = useState([]);
+  const [searchValue, setSearchValue] = useState('');
+  const [invites, setInvites] = useState([]);
 
     useEffect(() => {
     const fetchUsers = async () => {
@@ -26,6 +28,15 @@ function App() {
     fetchUsers();
   }, []);
 
+  const onChangeValue = (event)=>{
+    setSearchValue(event.target.value);
+  }
+
+  const onClickInvite = (id) =>{
+    if(invites.includes(id)) setInvites(prev => prev.filter(ch => ch !== id));
+    else setInvites(prev => [...prev, id]);
+    
+    }
 
 
   return (
@@ -33,7 +44,14 @@ function App() {
       {/* <Counter></Counter> */}
       {/* <Text></Text> */}
 
-      <Users users={users}></Users>
+      <Users 
+      users={users} 
+      searchValue={searchValue} 
+      onChangeValue={onChangeValue}
+      invites={invites} onClickInvite={onClickInvite}
+      >
+
+      </Users>
     </div>
   );
 }
